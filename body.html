@@ -1,0 +1,543 @@
+<!-- BODY GOLDEN LOGÍSTICAS -->
+<style>
+  /* Variables globales (complementa las del header) */
+  :root {
+    --golden-primary: #e4c06d;
+    --golden-dark: #2c264b;
+    --golden-white: #fff;
+    --golden-light-bg: #f8f9fa;
+    --golden-text: #333;
+    --golden-text-light: #666;
+  }
+  
+  /* Contenedor principal */
+  .golden-main {
+    width: 100%;
+    overflow-x: hidden;
+  }
+  
+  .golden-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+  
+  /* Hero Section */
+  .golden-hero {
+    background: linear-gradient(135deg, var(--golden-dark) 0%, #1a1635 100%);
+    padding: 8rem 0 6rem;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .golden-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M 100 0 L 0 0 0 100" fill="none" stroke="rgba(228,192,109,0.05)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+    opacity: 0.3;
+  }
+  
+  .golden-hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  
+  .golden-hero h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--golden-white);
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+  }
+  
+  .golden-hero h1 span {
+    color: var(--golden-primary);
+  }
+  
+  .golden-hero p {
+    font-size: 1.3rem;
+    color: rgba(255,255,255,0.9);
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+  }
+  
+  .golden-hero-cta {
+    display: inline-flex;
+    gap: 1.5rem;
+  }
+  
+  .golden-btn {
+    padding: 1rem 2.5rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.05rem;
+    transition: all 0.3s ease;
+    display: inline-block;
+  }
+  
+  .golden-btn-primary {
+    background-color: var(--golden-primary);
+    color: var(--golden-dark);
+    border: 2px solid var(--golden-primary);
+  }
+  
+  .golden-btn-primary:hover {
+    background-color: transparent;
+    color: var(--golden-primary);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(228, 192, 109, 0.4);
+  }
+  
+  .golden-btn-secondary {
+    background-color: transparent;
+    color: var(--golden-white);
+    border: 2px solid var(--golden-white);
+  }
+  
+  .golden-btn-secondary:hover {
+    background-color: var(--golden-white);
+    color: var(--golden-dark);
+    transform: translateY(-2px);
+  }
+  
+  /* Sección genérica */
+  .golden-section {
+    padding: 5rem 0;
+  }
+  
+  .golden-section-alt {
+    background-color: var(--golden-light-bg);
+  }
+  
+  .golden-section-title {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+  
+  .golden-section-title h2 {
+    font-size: 2.5rem;
+    color: var(--golden-dark);
+    margin-bottom: 1rem;
+    font-weight: 700;
+  }
+  
+  .golden-section-title p {
+    font-size: 1.1rem;
+    color: var(--golden-text-light);
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  
+  /* Grid de servicios/características */
+  .golden-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2.5rem;
+  }
+  
+  .golden-card {
+    background: var(--golden-white);
+    padding: 2.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+  }
+  
+  .golden-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+  }
+  
+  .golden-card-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--golden-primary) 0%, #d4a84a 100%);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    font-size: 1.8rem;
+  }
+  
+  .golden-card h3 {
+    font-size: 1.4rem;
+    color: var(--golden-dark);
+    margin-bottom: 1rem;
+    font-weight: 600;
+  }
+  
+  .golden-card p {
+    color: var(--golden-text-light);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+  
+  /* Galería de imágenes optimizada */
+  .golden-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  
+  .golden-gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    aspect-ratio: 4/3;
+    background-color: #e0e0e0;
+    cursor: pointer;
+  }
+  
+  .golden-gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+  
+  .golden-gallery-item:hover img {
+    transform: scale(1.1);
+  }
+  
+  .golden-gallery-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to top, rgba(44,38,75,0.9) 0%, transparent 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    display: flex;
+    align-items: flex-end;
+    padding: 1.5rem;
+  }
+  
+  .golden-gallery-item:hover .golden-gallery-overlay {
+    opacity: 1;
+  }
+  
+  .golden-gallery-text {
+    color: var(--golden-white);
+    font-weight: 600;
+  }
+  
+  /* Sección de Clientes */
+  .golden-clients-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    align-items: center;
+  }
+  
+  .golden-client-logo {
+    background: var(--golden-white);
+    padding: 2rem;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 120px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+  }
+  
+  .golden-client-logo:hover {
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    transform: translateY(-4px);
+  }
+  
+  .golden-client-logo img {
+    max-width: 100%;
+    height: auto;
+    max-height: 80px;
+    filter: grayscale(100%);
+    opacity: 0.6;
+    transition: all 0.3s ease;
+  }
+  
+  .golden-client-logo:hover img {
+    filter: grayscale(0%);
+    opacity: 1;
+  }
+  
+  /* Stats Section */
+  .golden-stats {
+    background: linear-gradient(135deg, var(--golden-dark) 0%, #1a1635 100%);
+    padding: 4rem 0;
+    margin: 5rem 0;
+  }
+  
+  .golden-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 3rem;
+    text-align: center;
+  }
+  
+  .golden-stat-item h3 {
+    font-size: 3rem;
+    color: var(--golden-primary);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  
+  .golden-stat-item p {
+    color: var(--golden-white);
+    font-size: 1.1rem;
+  }
+  
+  /* CTA Section */
+  .golden-cta-section {
+    background: linear-gradient(135deg, var(--golden-primary) 0%, #d4a84a 100%);
+    padding: 5rem 0;
+    text-align: center;
+  }
+  
+  .golden-cta-section h2 {
+    font-size: 2.5rem;
+    color: var(--golden-dark);
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+  }
+  
+  .golden-cta-section p {
+    font-size: 1.2rem;
+    color: var(--golden-dark);
+    margin-bottom: 2.5rem;
+    opacity: 0.9;
+  }
+  
+  /* Responsive */
+  @media (max-width: 768px) {
+    .golden-hero h1 {
+      font-size: 2.5rem;
+    }
+    
+    .golden-hero p {
+      font-size: 1.1rem;
+    }
+    
+    .golden-hero-cta {
+      flex-direction: column;
+      gap: 1rem;
+    }
+    
+    .golden-section-title h2 {
+      font-size: 2rem;
+    }
+    
+    .golden-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .golden-gallery {
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    }
+  }
+</style>
+
+<main class="golden-main">
+  
+  <!-- Hero Section -->
+  <section id="inicio" class="golden-hero">
+    <div class="golden-container">
+      <div class="golden-hero-content">
+        <h1>Transformamos Eventos en <span>Experiencias Excepcionales</span></h1>
+        <p>Soluciones logísticas y tecnológicas profesionales para eventos corporativos, acreditaciones y gestión integral con innovación y compromiso.</p>
+        <div class="golden-hero-cta">
+          <a href="#contacto" class="golden-btn golden-btn-primary">Solicitar Cotización</a>
+          <a href="#servicios" class="golden-btn golden-btn-secondary">Nuestros Servicios</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Servicios Section -->
+  <section id="servicios" class="golden-section">
+    <div class="golden-container">
+      <div class="golden-section-title">
+        <h2>Nuestros Servicios</h2>
+        <p>Soluciones integrales para la organización y logística de eventos corporativos y empresariales</p>
+      </div>
+      <div class="golden-grid">
+        <div class="golden-card">
+          <div class="golden-card-icon">🎫</div>
+          <h3>Acreditaciones Profesionales</h3>
+          <p>Sistemas de acreditación digital y física para eventos corporativos con tecnología de punta y control de acceso en tiempo real.</p>
+        </div>
+        <div class="golden-card">
+          <div class="golden-card-icon">📋</div>
+          <h3>Logística de Eventos</h3>
+          <p>Planificación y ejecución completa de eventos empresariales, desde el diseño hasta la post-producción con atención al detalle.</p>
+        </div>
+        <div class="golden-card">
+          <div class="golden-card-icon">💻</div>
+          <h3>Soluciones Tecnológicas</h3>
+          <p>Plataformas digitales personalizadas para registro de asistentes, check-in electrónico y gestión de datos en tiempo real.</p>
+        </div>
+        <div class="golden-card">
+          <div class="golden-card-icon">👥</div>
+          <h3>Personal Capacitado</h3>
+          <p>Equipo profesional altamente entrenado en atención al cliente, protocolo empresarial y gestión de eventos de alto nivel.</p>
+        </div>
+        <div class="golden-card">
+          <div class="golden-card-icon">📊</div>
+          <h3>Reportes y Análisis</h3>
+          <p>Informes detallados post-evento con métricas de asistencia, análisis de datos y recomendaciones para futuros eventos.</p>
+        </div>
+        <div class="golden-card">
+          <div class="golden-card-icon">🎯</div>
+          <h3>Consultoría Especializada</h3>
+          <p>Asesoría personalizada para optimizar procesos, mejorar experiencia de asistentes y maximizar el ROI de eventos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Stats Section -->
+  <div class="golden-stats">
+    <div class="golden-container">
+      <div class="golden-stats-grid">
+        <div class="golden-stat-item">
+          <h3>500+</h3>
+          <p>Eventos Realizados</p>
+        </div>
+        <div class="golden-stat-item">
+          <h3>10K+</h3>
+          <p>Asistentes Gestionados</p>
+        </div>
+        <div class="golden-stat-item">
+          <h3>98%</h3>
+          <p>Satisfacción del Cliente</p>
+        </div>
+        <div class="golden-stat-item">
+          <h3>5+</h3>
+          <p>Años de Experiencia</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Eventos/Galería Section -->
+  <section id="eventos" class="golden-section golden-section-alt">
+    <div class="golden-container">
+      <div class="golden-section-title">
+        <h2>Galería de Eventos</h2>
+        <p>Descubre algunos de nuestros eventos más destacados y la excelencia en cada detalle</p>
+      </div>
+      <div class="golden-gallery">
+        <!-- Espacio para imágenes - Reemplaza con tus imágenes reales -->
+        <div class="golden-gallery-item">
+          <img src="https://via.placeholder.com/400x300/2c264b/e4c06d?text=Evento+Corporativo" alt="Evento Corporativo">
+          <div class="golden-gallery-overlay">
+            <span class="golden-gallery-text">Evento Corporativo 2025</span>
+          </div>
+        </div>
+        <div class="golden-gallery-item">
+          <img src="https://via.placeholder.com/400x300/2c264b/e4c06d?text=Acreditaciones" alt="Sistema de Acreditaciones">
+          <div class="golden-gallery-overlay">
+            <span class="golden-gallery-text">Sistema de Acreditaciones</span>
+          </div>
+        </div>
+        <div class="golden-gallery-item">
+          <img src="https://via.placeholder.com/400x300/2c264b/e4c06d?text=Conferencia" alt="Conferencia Empresarial">
+          <div class="golden-gallery-overlay">
+            <span class="golden-gallery-text">Conferencia Empresarial</span>
+          </div>
+        </div>
+        <div class="golden-gallery-item">
+          <img src="https://via.placeholder.com/400x300/2c264b/e4c06d?text=Lanzamiento" alt="Lanzamiento de Producto">
+          <div class="golden-gallery-overlay">
+            <span class="golden-gallery-text">Lanzamiento de Producto</span>
+          </div>
+        </div>
+        <div class="golden-gallery-item">
+          <img src="https://via.placeholder.com/400x300/2c264b/e4c06d?text=Congreso" alt="Congreso Internacional">
+          <div class="golden-gallery-overlay">
+            <span class="golden-gallery-text">Congreso Internacional</span>
+          </div>
+        </div>
+        <div class="golden-gallery-item">
+          <img src="https://via.placeholder.com/400x300/2c264b/e4c06d?text=Feria" alt="Feria Empresarial">
+          <div class="golden-gallery-overlay">
+            <span class="golden-gallery-text">Feria Empresarial</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Clientes Section -->
+  <section id="clientes" class="golden-section">
+    <div class="golden-container">
+      <div class="golden-section-title">
+        <h2>Nuestros Clientes</h2>
+        <p>Empresas que confían en nuestra experiencia y profesionalismo</p>
+      </div>
+      <div class="golden-clients-grid">
+        <!-- Espacio para logos de clientes - Reemplaza con logos reales -->
+        <div class="golden-client-logo">
+          <img src="https://via.placeholder.com/200x80/ffffff/2c264b?text=Cliente+1" alt="Cliente 1">
+        </div>
+        <div class="golden-client-logo">
+          <img src="https://via.placeholder.com/200x80/ffffff/2c264b?text=Cliente+2" alt="Cliente 2">
+        </div>
+        <div class="golden-client-logo">
+          <img src="https://via.placeholder.com/200x80/ffffff/2c264b?text=Cliente+3" alt="Cliente 3">
+        </div>
+        <div class="golden-client-logo">
+          <img src="https://via.placeholder.com/200x80/ffffff/2c264b?text=Cliente+4" alt="Cliente 4">
+        </div>
+        <div class="golden-client-logo">
+          <img src="https://via.placeholder.com/200x80/ffffff/2c264b?text=Cliente+5" alt="Cliente 5">
+        </div>
+        <div class="golden-client-logo">
+          <img src="https://via.placeholder.com/200x80/ffffff/2c264b?text=Cliente+6" alt="Cliente 6">
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Nosotros Section -->
+  <section id="nosotros" class="golden-section golden-section-alt">
+    <div class="golden-container">
+      <div class="golden-section-title">
+        <h2>Acerca de Nosotros</h2>
+      </div>
+      <div class="golden-grid">
+        <div class="golden-card">
+          <h3>Misión</h3>
+          <p>Ofrecemos soluciones logísticas y tecnológicas con innovación, compromiso e integridad, transformando cada evento en una experiencia memorable y profesional.</p>
+        </div>
+        <div class="golden-card">
+          <h3>Visión</h3>
+          <p>Ser líderes en tecnologías para la organización y logística de eventos, transformando cada experiencia en un referente de excelencia en el sector corporativo.</p>
+        </div>
+        <div class="golden-card">
+          <h3>Valores</h3>
+          <p>Compromiso, integridad, innovación, responsabilidad y excelencia en cada proyecto que desarrollamos para nuestros clientes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- CTA Final Section -->
+  <section id="contacto" class="golden-cta-section">
+    <div class="golden-container">
+      <h2>¿Listo para tu Próximo Evento?</h2>
+      <p>Contáctanos hoy y descubre cómo podemos transformar tu evento en una experiencia excepcional</p>
+      <a href="mailto:contacto@goldenlogisticas.com" class="golden-btn golden-btn-secondary" style="background: var(--golden-dark); border-color: var(--golden-dark); color: var(--golden-white);">Solicitar Información</a>
+    </div>
+  </section>
+  
+</main>

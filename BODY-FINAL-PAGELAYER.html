@@ -1,0 +1,1821 @@
+<!-- BODY GOLDEN LOGÍSTICAS V2.0 - DISEÑO DINÁMICO Y FLUIDO -->
+<style>
+  /* Importar fuentes Google Fonts - Sistema de Tipografías Profesional */
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800;900&family=Montserrat:wght@400;500;600;700;800&family=Raleway:wght@300;400;500;600;700&display=swap');
+  
+  :root {
+    --golden-primary: #D4AF37;
+    --golden-dark: #0a0e2e;
+    --golden-white: #fff;
+    --golden-light-bg: #f8f9fa;
+    --golden-text: #1a1a1a;
+    --golden-text-light: #666;
+    --golden-gradient: #D4AF37;
+    --golden-dark-gradient: #0a0e2e;
+    
+    /* Fuentes del sistema */
+    --font-heading-primary: 'Playfair Display', Georgia, serif;
+    --font-heading-secondary: 'Montserrat', -apple-system, sans-serif;
+    --font-body: 'Raleway', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  
+  body {
+    font-family: var(--font-body);
+  }
+  
+  h1, h2 {
+    font-family: var(--font-heading-primary);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  
+  h3, h4, h5, h6 {
+    font-family: var(--font-heading-secondary);
+    font-weight: 600;
+  }
+  
+  .gradient-text,
+  strong,
+  b {
+    font-family: var(--font-heading-primary);
+    font-weight: 700;
+  }
+  
+  .golden-main {
+    width: 100%;
+    overflow-x: hidden;
+  }
+  
+  .golden-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+  
+  /* ====== HERO SECTION MEJORADO ====== */
+  .golden-hero {
+    position: relative;
+    background: var(--golden-dark);
+    padding: 10rem 0 8rem;
+    overflow: hidden;
+  }
+  
+  .golden-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: none;
+  }
+  
+  /* Float animation removed for cleaner design */
+  
+  .golden-hero::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    right: 0;
+    height: 100px;
+    background: transparent;
+  }
+  
+  .golden-hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  
+  .golden-hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(212, 175, 55, 0.1);
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    padding: 0.6rem 1.5rem;
+    border-radius: 50px;
+    color: var(--golden-primary);
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 2rem;
+    animation: slideDown 0.6s ease-out;
+  }
+  
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  .golden-hero h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--golden-white);
+    margin-bottom: 1.5rem;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    animation: slideUp 0.8s ease-out;
+  }
+  
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  .golden-hero h1 .gradient-text {
+    background: transparent;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: var(--golden-primary);
+    background-clip: text;
+    color: var(--golden-primary);
+  }
+  
+  .golden-hero p {
+    font-size: 1.2rem;
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 3rem;
+    line-height: 1.7;
+    font-weight: 400;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    animation: fadeIn 1s ease-out;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  
+  .golden-hero-cta {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  
+  .golden-btn {
+    padding: 1.1rem 2.8rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.05rem;
+    font-family: var(--font-heading-secondary);
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .golden-btn-primary {
+    background: var(--golden-primary);
+    color: var(--golden-dark);
+    box-shadow: 0 4px 12px rgba(212, 175, 55, 0.25);
+  }
+  
+  .golden-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
+    background: #C5A028;
+  }
+  
+  .golden-btn-secondary {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+    color: var(--golden-white);
+    border: 2px solid rgba(255,255,255,0.2);
+  }
+  
+  .golden-btn-secondary:hover {
+    background: rgba(255,255,255,0.15);
+    border-color: rgba(212, 175, 55, 0.6);
+    transform: translateY(-2px);
+  }
+  
+  /* ====== SECCIONES CON TRANSICIONES FLUIDAS ====== */
+  .golden-section {
+    padding: 6rem 0;
+    position: relative;
+  }
+  
+  .golden-section-divider {
+    position: absolute;
+    top: -1px;
+    left: 0;
+    right: 0;
+    height: 100px;
+  }
+  
+  .golden-section-divider svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  
+  .golden-section-title {
+    text-align: center;
+    margin-bottom: 4.5rem;
+    animation: fadeInUp 0.8s ease-out;
+  }
+  
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  .golden-section-title span {
+    display: inline-block;
+    color: var(--golden-primary);
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+  }
+  
+  .golden-section-title h2 {
+    font-size: 2.75rem;
+    color: var(--golden-dark);
+    margin-bottom: 1rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  
+  /* Énfasis en palabras clave con gradient-text */
+  .golden-section-title h2 .gradient-text {
+    font-size: 3.5rem;
+    display: block;
+    background: linear-gradient(135deg, var(--golden-primary), #f4d150);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-top: 0.3rem;
+    text-shadow: 0 4px 20px rgba(212, 175, 55, 0.15);
+  }
+  
+  .golden-section-title p {
+    font-size: 1.1rem;
+    color: var(--golden-text-light);
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.7;
+    font-weight: 400;
+  }
+  
+  /* ====== CARRUSEL DE SERVICIOS ====== */
+  .golden-services-carousel {
+    position: relative;
+    padding: 2rem 0;
+  }
+  
+  .golden-carousel-container {
+    overflow: hidden;
+    position: relative;
+  }
+  
+  .golden-carousel-track {
+    display: flex;
+    gap: 2rem;
+    transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  
+  .golden-service-card {
+    min-width: calc(33.333% - 1.35rem);
+    background: var(--golden-white);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 2px solid transparent;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    transition: all 0.4s ease;
+    cursor: pointer;
+    position: relative;
+  }
+  
+  .golden-service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--golden-primary), #d4a84a);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  
+  .golden-service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 35px rgba(228,192,109,0.25);
+    border-color: rgba(228,192,109,0.3);
+  }
+  
+  .golden-service-card:hover::before {
+    opacity: 1;
+  }
+  
+  .golden-service-image {
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+    position: relative;
+    background: #fafafa;
+  }
+  
+  .golden-service-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+    opacity: 0.9;
+  }
+  
+  .golden-service-card:hover .golden-service-image img {
+    transform: scale(1.1);
+  }
+  
+  .golden-service-icon {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    width: 65px;
+    height: 65px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(255,255,255,0.85));
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: var(--golden-primary);
+    box-shadow: 0 4px 15px rgba(228,192,109,0.3);
+    transition: transform 0.3s ease;
+  }
+  
+  .golden-service-card:hover .golden-service-icon {
+    transform: scale(1.1) rotate(5deg);
+  }
+  
+  .golden-service-content {
+    padding: 2rem;
+  }
+  
+  .golden-service-tag {
+    display: inline-block;
+    background: linear-gradient(135deg, rgba(228,192,109,0.1), rgba(228,192,109,0.2));
+    color: #9b7100;
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 1rem;
+  }
+  
+  .golden-service-content h3 {
+    font-size: 1.5rem;
+    color: var(--golden-dark);
+    margin-bottom: 1rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+  }
+  
+  .golden-service-content p {
+    color: var(--golden-text-light);
+    line-height: 1.8;
+    font-size: 0.98rem;
+    margin-bottom: 1.2rem;
+  }
+  
+  .golden-service-features {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0 0;
+  }
+  
+  .golden-service-features li {
+    color: var(--golden-text);
+    font-size: 0.9rem;
+    padding: 0.5rem 0;
+    padding-left: 1.5rem;
+    position: relative;
+    line-height: 1.6;
+  }
+  
+  .golden-service-features li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--golden-primary);
+    font-weight: 700;
+    font-size: 1rem;
+  }
+  
+  /* Controles del carrusel */
+  .golden-carousel-controls {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 3rem;
+  }
+  
+  .golden-carousel-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--golden-white);
+    border: 2px solid var(--golden-primary);
+    color: var(--golden-dark);
+    font-size: 1.3rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  }
+  
+  .golden-carousel-btn:hover {
+    background: var(--golden-primary);
+    transform: scale(1.05);
+    border-color: var(--golden-primary);
+  }
+  
+  .golden-carousel-dots {
+    display: flex;
+    gap: 0.8rem;
+    justify-content: center;
+    margin-top: 2rem;
+  }
+  
+  .golden-carousel-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(15, 21, 61, 0.2);
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  
+  .golden-carousel-dot.active {
+    background: var(--golden-primary);
+    width: 35px;
+    border-radius: 6px;
+  }
+  
+  /* ====== ESTADÍSTICAS CON DISEÑO MODERNO ====== */
+  .golden-stats {
+    background: var(--golden-dark);
+    position: relative;
+    overflow: hidden;
+    margin: 6rem 0;
+    padding: 5rem 0;
+  }
+  
+  .golden-stats::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: rgba(212, 175, 55, 0.2);
+  }
+  
+  .golden-stats::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: rgba(212, 175, 55, 0.2);
+  }
+  
+  .golden-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 3rem;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .golden-stat-item {
+    text-align: center;
+    position: relative;
+  }
+  
+  .golden-stat-item::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 4px;
+    background: var(--golden-primary);
+    border-radius: 2px;
+  }
+  
+  .golden-stat-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+  }
+  
+  .golden-stat-item h3 {
+    font-size: 3.5rem;
+    color: var(--golden-primary);
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    font-family: var(--font-heading-primary);
+  }
+  
+  .golden-stat-item p {
+    color: rgba(255,255,255,0.9);
+    font-size: 1.15rem;
+    font-weight: 500;
+  }
+  
+  /* ====== CARRUSEL DE CLIENTES ====== */
+  .golden-clients-carousel {
+    position: relative;
+  }
+  
+  .golden-client-card {
+    min-width: calc(33.333% - 1.35rem);
+    background: var(--golden-white);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #eaeaea;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    transition: all 0.3s ease;
+  }
+  
+  .golden-client-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    border-color: var(--golden-primary);
+  }
+  
+  .golden-client-logo-wrapper {
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2.5rem;
+    background: #fafafa;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .golden-client-logo-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: transparent;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  
+  .golden-client-card:hover .golden-client-logo-wrapper::before {
+    opacity: 0;
+  }
+  
+  .golden-client-card:hover .golden-client-logo-wrapper {
+    background: #f5f5f5;
+  }
+  
+  .golden-client-logo-wrapper img {
+    max-width: 80%;
+    max-height: 120px;
+    filter: grayscale(100%);
+    opacity: 0.7;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .golden-client-card:hover .golden-client-logo-wrapper img {
+    filter: grayscale(0%);
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  
+  .golden-client-info {
+    padding: 2rem;
+    border-top: 3px solid transparent;
+    transition: border-color 0.3s ease;
+  }
+  
+  .golden-client-card:hover .golden-client-info {
+    border-color: var(--golden-primary);
+  }
+  
+  .golden-client-info h4 {
+    font-size: 1.2rem;
+    color: var(--golden-dark);
+    margin-bottom: 0.6rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  
+  .golden-client-info p {
+    color: var(--golden-text-light);
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+  
+  /* ====== GALERÍA MASONRY POTENTE ====== */
+  .golden-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.2rem;
+    grid-auto-flow: dense;
+  }
+  
+  .golden-gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    background: var(--golden-dark);
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  
+  /* Tamaños variados para efecto masonry */
+  .golden-gallery-item.tall {
+    grid-row: span 2;
+  }
+  
+  .golden-gallery-item.wide {
+    grid-column: span 2;
+  }
+  
+  .golden-gallery-item.big {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+  
+  .golden-gallery-item:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 16px 40px rgba(212, 175, 55, 0.25), 0 8px 24px rgba(0,0,0,0.15);
+    z-index: 10;
+  }
+  
+  .golden-gallery-item img {
+    width: 100%;
+    height: 100%;
+    min-height: 250px;
+    object-fit: cover;
+    transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.4s ease;
+  }
+  
+  .golden-gallery-item.tall img,
+  .golden-gallery-item.big img {
+    min-height: 400px;
+  }
+  
+  .golden-gallery-item:hover img {
+    transform: scale(1.2) rotate(2deg);
+    filter: brightness(1.1);
+  }
+  
+  .golden-gallery-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(180deg, rgba(10, 14, 46, 0) 0%, rgba(10, 14, 46, 0.4) 40%, rgba(10, 14, 46, 0.95) 100%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1.8rem;
+  }
+  
+  .golden-gallery-item:hover .golden-gallery-overlay {
+    opacity: 1;
+  }
+  
+  .golden-gallery-category {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--golden-primary), #f4d150);
+    color: var(--golden-dark);
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.8rem;
+    transform: translateY(20px);
+    transition: transform 0.4s ease;
+  }
+  
+  .golden-gallery-item:hover .golden-gallery-category {
+    transform: translateY(0);
+  }
+  
+  .golden-gallery-text {
+    color: var(--golden-white);
+    font-weight: 700;
+    font-size: 1.15rem;
+    font-family: var(--font-heading-primary);
+    line-height: 1.3;
+    margin-bottom: 0.5rem;
+    transform: translateY(20px);
+    transition: transform 0.4s ease 0.05s;
+  }
+  
+  .golden-gallery-item:hover .golden-gallery-text {
+    transform: translateY(0);
+  }
+  
+  .golden-gallery-date {
+    color: var(--golden-primary);
+    font-size: 0.85rem;
+    font-weight: 600;
+    transform: translateY(20px);
+    transition: transform 0.4s ease 0.1s;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
+  .golden-gallery-date::before {
+    content: '●';
+    color: var(--golden-primary);
+  }
+  
+  .golden-gallery-item:hover .golden-gallery-date {
+    transform: translateY(0);
+  }
+  
+  /* ====== NOSOTROS CON DISEÑO CARD MODERNO ====== */
+  .golden-about-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2.5rem;
+  }
+  
+  .golden-about-card {
+    background: var(--golden-white);
+    padding: 3rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+  }
+  
+  .golden-about-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: var(--golden-gradient);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  
+  .golden-about-card:hover::before {
+    transform: scaleX(1);
+  }
+  
+  .golden-about-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+  }
+  
+  .golden-about-icon {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, var(--golden-primary), #f4d150);
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 8px 25px rgba(228, 192, 109, 0.3);
+    color: var(--golden-dark);
+  }
+  
+  .golden-about-icon svg {
+    width: 32px;
+    height: 32px;
+  }
+  
+  .golden-about-card h3 {
+    font-size: 1.8rem;
+    color: var(--golden-dark);
+    margin-bottom: 1.2rem;
+    font-weight: 700;
+  }
+  
+  .golden-about-card p {
+    color: var(--golden-text-light);
+    line-height: 1.8;
+    font-size: 1.05rem;
+  }
+  
+  /* ====== CTA SECTION CON PATRÓN MODERNO ====== */
+  .golden-cta-section {
+    background: linear-gradient(135deg, #0a0e2e 0%, #151945 100%);
+    padding: 6rem 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .golden-cta-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+      repeating-linear-gradient(45deg, transparent, transparent 35px, rgba(228, 192, 109, 0.03) 35px, rgba(228, 192, 109, 0.03) 70px);
+    pointer-events: none;
+  }
+  
+  .golden-cta-content {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+  
+  .golden-cta-section h2 {
+    font-size: 3rem;
+    color: #ffffff;
+    margin-bottom: 1.5rem;
+    font-weight: 800;
+    font-family: var(--font-heading-primary);
+  }
+  
+  .golden-cta-section h2 .gradient-text {
+    background: linear-gradient(135deg, #D4AF37 0%, #F4D03F 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: inline-block;
+  }
+  
+  .golden-cta-section p {
+    font-size: 1.25rem;
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 2.5rem;
+    line-height: 1.7;
+  }
+  
+  /* ====== RESPONSIVE ====== */
+  @media (max-width: 1280px) {
+    .golden-gallery {
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    }
+    
+    .golden-gallery-item.big {
+      grid-column: span 2;
+      grid-row: span 1;
+    }
+  }
+  
+  @media (max-width: 1024px) {
+    .golden-service-card,
+    .golden-client-card {
+      min-width: calc(50% - 1rem);
+    }
+    
+    .golden-gallery {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+    
+    /* En tablet, simplificar los tamaños */
+    .golden-gallery-item.big,
+    .golden-gallery-item.wide {
+      grid-column: span 2;
+      grid-row: span 1;
+    }
+    
+    .golden-gallery-item.tall {
+      grid-row: span 1;
+    }
+    
+    /* Nosotros en tablet */
+    #nosotros [style*="grid-template-columns: 1fr 1fr"] {
+      grid-template-columns: 1fr !important;
+      gap: 2rem !important;
+    }
+    
+    #nosotros [style*="grid-template-columns: repeat(3, 1fr)"] {
+      grid-template-columns: 1fr !important;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .golden-hero {
+      padding: 8rem 0 6rem;
+    }
+    
+    .golden-hero h1 {
+      font-size: 2.8rem;
+    }
+    
+    .golden-hero p {
+      font-size: 1.1rem;
+    }
+    
+    .golden-section-title h2 {
+      font-size: 2.2rem;
+    }
+    
+    .golden-section-title h2 .gradient-text {
+      font-size: 2.8rem;
+    }
+    
+    .golden-service-card,
+    .golden-client-card {
+      min-width: 100%;
+    }
+    
+    .golden-carousel-track {
+      gap: 1.5rem;
+    }
+    
+    /* Galería en móvil: 1 columna */
+    .golden-gallery {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    
+    /* Desactivar todos los spans en móvil */
+    .golden-gallery-item.big,
+    .golden-gallery-item.wide,
+    .golden-gallery-item.tall {
+      grid-column: span 1;
+      grid-row: span 1;
+    }
+    
+    .golden-gallery-item img {
+      min-height: 220px;
+    }
+    
+    .golden-gallery-overlay {
+      padding: 1.2rem;
+    }
+    
+    .golden-gallery-text {
+      font-size: 1rem;
+    }
+    
+    .golden-about-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    /* Nosotros responsive móvil */
+    #nosotros [style*="grid-template-columns: 1fr 1fr"] {
+      grid-template-columns: 1fr !important;
+    }
+    
+    #nosotros [style*="flex: 1"] {
+      flex: 1 1 100% !important;
+    }
+    
+    #nosotros h3 {
+      font-size: 1.5rem !important;
+    }
+    
+    #nosotros [style*="height: 400px"] {
+      height: 250px !important;
+    }
+    
+    #nosotros [style*="font-size: 2.5rem"] {
+      font-size: 2rem !important;
+    }
+  }
+</style>
+
+<main class="golden-main">
+  
+  <!-- Hero Section -->
+  <section id="inicio" class="golden-hero">
+    <div class="golden-container">
+      <div class="golden-hero-content">
+        <div class="golden-hero-badge">
+          Celebrando 25 Años de Excelencia
+        </div>
+        <h1>Transformamos Eventos en <span class="gradient-text">Experiencias Inolvidables</span></h1>
+        <p>Soluciones logísticas y tecnológicas de clase mundial para eventos corporativos y empresariales. Más de dos décadas creando momentos memorables con innovación y compromiso.</p>
+        <div class="golden-hero-cta">
+          <a href="#contacto" class="golden-btn golden-btn-primary">Solicitar Cotización →</a>
+          <a href="#servicios" class="golden-btn golden-btn-secondary">Ver Servicios</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Galería de Eventos -->
+  <section id="eventos" class="golden-section" style="background: var(--golden-light-bg);">
+    <div class="golden-container">
+      <div class="golden-section-title">
+        <span>NUESTRO TRABAJO EN ACCIÓN</span>
+        <h2>Galería de <span class="gradient-text">Eventos Exitosos</span></h2>
+        <p>Más de 500 eventos corporativos ejecutados con excelencia. Descubre la calidad y profesionalismo que nos distingue en cada proyecto</p>
+      </div>
+      <div class="golden-gallery">
+        
+        <!-- Fila 1 - Eventos Premium -->
+        <div class="golden-gallery-item big">
+          <img src="https://placehold.co/800x600/0a0e2e/e4c06d?text=Congreso+Internacional+2025" alt="Congreso Internacional">
+          <div class="golden-gallery-overlay">
+            <span class="golden-gallery-category">Evento Premium</span>
+            <span class="golden-gallery-text">Congreso Internacional de Energía Sostenible</span>
+            <span class="golden-gallery-date">Marzo 2025 • 1,200 asistentes</span>
+          </div>
+        </div>
+        
+        <div class="golden-gallery-item tall">
+          <img src="https://placehold.co/400x600/0a0e2e/e4c06d?text=Registro+QR+Digital" alt="Sistema de Registro">
+          <div class="golden-gallery-overlay">
+            <span class="golden-gallery-category">Registro Digital</span>
+            <span class="golden-gallery-text">Acreditación QR en Tiempo Real</span>
+            <span class="golden-gallery-date">Febrero 2025</span>
+          </div>
+        </div>
+        
+        <div class="golden-gallery-item">
+          <img src="https://placehold.co/400x300/0a0e2e/e4c06d?text=Contact+Center+24-7" alt="Contact Center">
+          <div class="golden-gallery-overlay">
+            <span class="golden-gallery-category">Contact Center</span>
+            <span class="golden-gallery-text">Atención 24/7 Multicanal</span>
+            <span class="golden-gallery-date">Enero 2025</span>
+          </div>
+        </div>
+        
+        <div class="golden-gallery-item">
+          <img src="https://placehold.co/400x300/0a0e2e/e4c06d?text=Asamblea+Votacion" alt="Sistema de Votación">
+          <div class="golden-gallery-overlay">
+            <span class="golden-gallery-category">Votaciones</span>
+            <span class="golden-gallery-text">Asamblea General de Accionistas</span>
+            <span class="golden-gallery-date">Diciembre 2024</span>
+          </div>
+        </div>
+        
+        <!-- Fila 2 - Marketing y Audiovisuales -->
+        <div class="golden-gallery-item">
+          <img src="https://placehold.co/400x300/0a0e2e/e4c06d?text=Streaming+Hibrido" alt="Evento Híbrido">
+          <div class="golden-gallery-overlay">
+            <span class="golden-gallery-category">Streaming</span>
+            <span class="golden-gallery-text">Evento Híbrido Multicanal</span>
+            <span class="golden-gallery-date">Diciembre 2024</span>
+          </div>
+        </div>
+        
+        <div class="golden-gallery-item wide">
+          <img src="https://placehold.co/800x400/0a0e2e/e4c06d?text=Expo+Empresarial+Colombia" alt="Expo Empresarial">
+          <div class="golden-gallery-overlay">
+            <span class="golden-gallery-category">Organización Integral</span>
+            <span class="golden-gallery-text">Expo Empresarial Colombia 2024</span>
+            <span class="golden-gallery-date">Noviembre 2024 • 3,500 visitantes</span>
+          </div>
+        </div>
+        
+        <div class="golden-gallery-item">
+          <img src="https://placehold.co/400x300/0a0e2e/e4c06d?text=Marketing+Directo" alt="Marketing Relacional">
+          <div class="golden-gallery-overlay">
+            <span class="golden-gallery-category">Marketing</span>
+            <span class="golden-gallery-text">Campaña de Marketing Relacional</span>
+            <span class="golden-gallery-date">Octubre 2024</span>
+          </div>
+        </div>
+        
+        <!-- Fila 3 - Más eventos -->
+        <div class="golden-gallery-item">
+          <img src="https://placehold.co/400x300/0a0e2e/e4c06d?text=Lanzamiento+Producto" alt="Lanzamiento">
+          <div class="golden-gallery-overlay">
+            <span class="golden-gallery-category">Evento Premium</span>
+            <span class="golden-gallery-text">Lanzamiento de Producto Tech</span>
+            <span class="golden-gallery-date">Septiembre 2024</span>
+          </div>
+        </div>
+        
+        <div class="golden-gallery-item tall">
+          <img src="https://placehold.co/400x600/0a0e2e/e4c06d?text=Produccion+AV+LED" alt="Audiovisuales">
+          <div class="golden-gallery-overlay">
+            <span class="golden-gallery-category">Audiovisuales</span>
+            <span class="golden-gallery-text">Producción Audiovisual 4K con LED Wall</span>
+            <span class="golden-gallery-date">Agosto 2024</span>
+          </div>
+        </div>
+        
+        <div class="golden-gallery-item">
+          <img src="https://placehold.co/400x300/0a0e2e/e4c06d?text=Badges+RFID" alt="Acreditaciones RFID">
+          <div class="golden-gallery-overlay">
+            <span class="golden-gallery-category">Registro Digital</span>
+            <span class="golden-gallery-text">Badges RFID Personalizados</span>
+            <span class="golden-gallery-date">Agosto 2024</span>
+          </div>
+        </div>
+        
+        <div class="golden-gallery-item wide">
+          <img src="https://placehold.co/800x400/0a0e2e/e4c06d?text=Summit+Empresarial" alt="Summit">
+          <div class="golden-gallery-overlay">
+            <span class="golden-gallery-category">Evento Premium</span>
+            <span class="golden-gallery-text">Summit Empresarial Latinoamericano</span>
+            <span class="golden-gallery-date">Julio 2024 • 800 ejecutivos</span>
+          </div>
+        </div>
+        
+        <!-- Fila 4 - Diversidad de servicios -->
+        <div class="golden-gallery-item">
+          <img src="https://placehold.co/400x300/0a0e2e/e4c06d?text=Foro+Innovacion" alt="Foro">
+          <div class="golden-gallery-overlay">
+            <span class="golden-gallery-category">Organización Integral</span>
+            <span class="golden-gallery-text">Foro Internacional de Innovación</span>
+            <span class="golden-gallery-date">Junio 2024</span>
+          </div>
+        </div>
+        
+        <div class="golden-gallery-item">
+          <img src="https://placehold.co/400x300/0a0e2e/e4c06d?text=Webinar+Transmision" alt="Webinar">
+          <div class="golden-gallery-overlay">
+            <span class="golden-gallery-category">Streaming</span>
+            <span class="golden-gallery-text">Serie de Webinars Corporativos</span>
+            <span class="golden-gallery-date">Mayo 2024</span>
+          </div>
+        </div>
+        
+        <div class="golden-gallery-item">
+          <img src="https://placehold.co/400x300/0a0e2e/e4c06d?text=Base+Datos+CRM" alt="CRM">
+          <div class="golden-gallery-overlay">
+            <span class="golden-gallery-category">Marketing</span>
+            <span class="golden-gallery-text">Gestión CRM y Base de Datos</span>
+            <span class="golden-gallery-date">Abril 2024</span>
+          </div>
+        </div>
+        
+        <div class="golden-gallery-item">
+          <img src="https://placehold.co/400x300/0a0e2e/e4c06d?text=Votacion+Digital" alt="Votación Digital">
+          <div class="golden-gallery-overlay">
+            <span class="golden-gallery-category">Votaciones</span>
+            <span class="golden-gallery-text">Sistema de Votación Electrónica</span>
+            <span class="golden-gallery-date">Marzo 2024</span>
+          </div>
+        </div>
+        
+        <div class="golden-gallery-item">
+          <img src="https://placehold.co/400x300/0a0e2e/e4c06d?text=Gala+Anual" alt="Gala">
+          <div class="golden-gallery-overlay">
+            <span class="golden-gallery-category">Evento Premium</span>
+            <span class="golden-gallery-text">Gala Anual de Premiación</span>
+            <span class="golden-gallery-date">Febrero 2024</span>
+          </div>
+        </div>
+        
+        <div class="golden-gallery-item">
+          <img src="https://placehold.co/400x300/0a0e2e/e4c06d?text=Soporte+Remoto" alt="Soporte">
+          <div class="golden-gallery-overlay">
+            <span class="golden-gallery-category">Contact Center</span>
+            <span class="golden-gallery-text">Soporte Técnico Remoto</span>
+            <span class="golden-gallery-date">Enero 2024</span>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+  
+  <!-- Servicios Carrusel -->
+  <section id="servicios" class="golden-section">
+    <div class="golden-container">
+      <div class="golden-section-title">
+        <span>SOLUCIONES INTEGRALES 360°</span>
+        <h2>Diseñamos, Operamos y Potenciamos tu Evento</h2>
+        <p>Tecnología, logística y comunicación integradas para crear experiencias memorables en eventos presenciales, híbridos y virtuales</p>
+      </div>
+      
+      <div class="golden-services-carousel">
+        <div class="golden-carousel-container">
+          <div class="golden-carousel-track" id="servicesTrack">
+            
+            <!-- Servicio 1 -->
+            <div class="golden-service-card">
+              <div class="golden-service-image">
+                <div class="golden-service-icon">📱</div>
+                <img src="https://placehold.co/400x300/0f153d/e4c06d?text=Registro+QR" alt="Registro Sistematizado">
+              </div>
+              <div class="golden-service-content">
+                <span class="golden-service-tag">Tecnología Propia</span>
+                <h3>Registro Sistematizado</h3>
+                <p>Optimiza el ingreso y mejora la experiencia de tus asistentes con nuestro sistema inteligente de registro y control de acceso.</p>
+                <ul class="golden-service-features">
+                  <li>Código QR para acceso instantáneo</li>
+                  <li>Auto-registro y plataforma iPad móvil</li>
+                  <li>Reportes en tiempo real</li>
+                  <li>Certificados digitales automáticos</li>
+                </ul>
+              </div>
+            </div>
+            
+            <!-- Servicio 2 -->
+            <div class="golden-service-card">
+              <div class="golden-service-image">
+                <div class="golden-service-icon">�️</div>
+                <img src="https://placehold.co/400x300/0f153d/e4c06d?text=Votaciones" alt="Registro Especializado">
+              </div>
+              <div class="golden-service-content">
+                <span class="golden-service-tag">Alta Complejidad</span>
+                <h3>Registro Especializado</h3>
+                <p>Soluciones avanzadas para eventos que requieren funcionalidades especiales y máxima seguridad.</p>
+                <ul class="golden-service-features">
+                  <li>Votaciones electrónicas seguras</li>
+                  <li>Rueda de negocios con matching B2B</li>
+                  <li>Sistema de rifas transparentes</li>
+                  <li>Gestión de asambleas corporativas</li>
+                </ul>
+              </div>
+            </div>
+            
+            <!-- Servicio 3 -->
+            <div class="golden-service-card">
+              <div class="golden-service-image">
+                <div class="golden-service-icon">�</div>
+                <img src="https://placehold.co/400x300/0f153d/e4c06d?text=Contact+Center" alt="Contact Center">
+              </div>
+              <div class="golden-service-content">
+                <span class="golden-service-tag">Comunicación 24/7</span>
+                <h3>Contact Center</h3>
+                <p>Gestión profesional de comunicaciones con asistentes y aliados en todas las etapas de tu evento.</p>
+                <ul class="golden-service-features">
+                  <li>Línea 018000 gratuita</li>
+                  <li>Recordatorios SMS/Email/WhatsApp</li>
+                  <li>Encuestas de satisfacción</li>
+                  <li>IVR automático inteligente</li>
+                </ul>
+              </div>
+            </div>
+            
+            <!-- Servicio 4 -->
+            <div class="golden-service-card">
+              <div class="golden-service-image">
+                <div class="golden-service-icon">�</div>
+                <img src="https://placehold.co/400x300/0f153d/e4c06d?text=Marketing" alt="Mercadeo Relacional">
+              </div>
+              <div class="golden-service-content">
+                <span class="golden-service-tag">Máximo Alcance</span>
+                <h3>Mercadeo Relacional</h3>
+                <p>Amplifica el impacto de tu evento con estrategias que generan expectativa, aumentan inscripciones y fortalecen tu marca.</p>
+                <ul class="golden-service-features">
+                  <li>Micrositios web dedicados</li>
+                  <li>Gestión de redes sociales</li>
+                  <li>Material POP y stands</li>
+                  <li>Campañas publicitarias</li>
+                </ul>
+              </div>
+            </div>
+            
+            <!-- Servicio 5 -->
+            <div class="golden-service-card">
+              <div class="golden-service-image">
+                <div class="golden-service-icon">🎬</div>
+                <img src="https://placehold.co/400x300/0f153d/e4c06d?text=Audiovisual" alt="Audiovisuales">
+              </div>
+              <div class="golden-service-content">
+                <span class="golden-service-tag">Eventos Híbridos</span>
+                <h3>Audiovisuales & Streaming</h3>
+                <p>Infraestructura técnica completa para garantizar calidad profesional en cualquier formato de evento.</p>
+                <ul class="golden-service-features">
+                  <li>Streaming HD y videoconferencia</li>
+                  <li>WiFi de alta capacidad</li>
+                  <li>Traducción simultánea</li>
+                  <li>Producción audiovisual completa</li>
+                </ul>
+              </div>
+            </div>
+            
+            <!-- Servicio 6 -->
+            <div class="golden-service-card">
+              <div class="golden-service-image">
+                <div class="golden-service-icon">�</div>
+                <img src="https://placehold.co/400x300/0f153d/e4c06d?text=Organizacion" alt="Organización Integral">
+              </div>
+              <div class="golden-service-content">
+                <span class="golden-service-tag">Premium 360°</span>
+                <h3>Organización Integral</h3>
+                <p>Solución llave en mano donde nos encargamos de absolutamente todo. Un solo punto de contacto, cero estrés.</p>
+                <ul class="golden-service-features">
+                  <li>Planeación estratégica completa</li>
+                  <li>Gestión de speakers y sponsors</li>
+                  <li>Catering y mobiliario</li>
+                  <li>Ejecución y reportes finales</li>
+                </ul>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="golden-carousel-controls">
+          <button class="golden-carousel-btn" id="servicesPrev">←</button>
+          <button class="golden-carousel-btn" id="servicesNext">→</button>
+        </div>
+        
+        <div class="golden-carousel-dots" id="servicesDots"></div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Stats Section -->
+  <div class="golden-stats">
+    <div class="golden-container">
+      <div class="golden-stats-grid">
+        <div class="golden-stat-item">
+          <div class="golden-stat-icon">🏆</div>
+          <h3>25</h3>
+          <p>Años de Experiencia</p>
+        </div>
+        <div class="golden-stat-item">
+          <div class="golden-stat-icon">🎪</div>
+          <h3>2,500+</h3>
+          <p>Eventos Realizados</p>
+        </div>
+        <div class="golden-stat-item">
+          <div class="golden-stat-icon">👥</div>
+          <h3>500K+</h3>
+          <p>Asistentes Gestionados</p>
+        </div>
+        <div class="golden-stat-item">
+          <div class="golden-stat-icon">⭐</div>
+          <h3>98%</h3>
+          <p>Satisfacción del Cliente</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Clientes Carrusel -->
+  <section id="clientes" class="golden-section">
+    <div class="golden-container">
+      <div class="golden-section-title">
+        <span>CONFÍAN EN NOSOTROS</span>
+        <h2>Clientes que nos respaldan</h2>
+        <p>Empresas líderes que confían en nuestra experiencia y profesionalismo</p>
+      </div>
+      
+      <div class="golden-clients-carousel">
+        <div class="golden-carousel-container">
+          <div class="golden-carousel-track" id="clientsTrack">
+            
+            <!-- Cliente 1 -->
+            <div class="golden-client-card">
+              <div class="golden-client-logo-wrapper">
+                <img src="https://placehold.co/250x100/ffffff/0f153d?text=Ecopetrol" alt="Ecopetrol">
+              </div>
+              <div class="golden-client-info">
+                <h4>Ecopetrol</h4>
+                <p>Gestión logística de conferencias internacionales y eventos corporativos anuales con más de 5,000 asistentes.</p>
+              </div>
+            </div>
+            
+            <!-- Cliente 2 -->
+            <div class="golden-client-card">
+              <div class="golden-client-logo-wrapper">
+                <img src="https://placehold.co/250x100/ffffff/0f153d?text=Coca-Cola" alt="Coca-Cola">
+              </div>
+              <div class="golden-client-info">
+                <h4>Coca-Cola</h4>
+                <p>Acreditaciones y control de acceso para eventos de lanzamiento de productos y convenciones nacionales.</p>
+              </div>
+            </div>
+            
+            <!-- Cliente 3 -->
+            <div class="golden-client-card">
+              <div class="golden-client-logo-wrapper">
+                <img src="https://placehold.co/250x100/ffffff/0f153d?text=Banco+de+Bogota" alt="Banco de Bogotá">
+              </div>
+              <div class="golden-client-info">
+                <h4>Banco de Bogotá</h4>
+                <p>Soluciones tecnológicas para eventos corporativos y capacitaciones empresariales de alto nivel.</p>
+              </div>
+            </div>
+            
+            <!-- Cliente 4 -->
+            <div class="golden-client-card">
+              <div class="golden-client-logo-wrapper">
+                <img src="https://placehold.co/250x100/ffffff/0f153d?text=Avianca" alt="Avianca">
+              </div>
+              <div class="golden-client-info">
+                <h4>Avianca</h4>
+                <p>Logística integral para lanzamientos de rutas internacionales y eventos de networking corporativo.</p>
+              </div>
+            </div>
+            
+            <!-- Cliente 5 -->
+            <div class="golden-client-card">
+              <div class="golden-client-logo-wrapper">
+                <img src="https://placehold.co/250x100/ffffff/0f153d?text=Ministerio" alt="Ministerio">
+              </div>
+              <div class="golden-client-info">
+                <h4>Entidades Gubernamentales</h4>
+                <p>Acreditaciones de alto nivel de seguridad para eventos institucionales y protocolarios del Estado.</p>
+              </div>
+            </div>
+            
+            <!-- Cliente 6 -->
+            <div class="golden-client-card">
+              <div class="golden-client-logo-wrapper">
+                <img src="https://placehold.co/250x100/ffffff/0f153d?text=Samsung" alt="Samsung">
+              </div>
+              <div class="golden-client-info">
+                <h4>Samsung</h4>
+                <p>Gestión completa de ferias tecnológicas y lanzamientos de productos con tecnología RFID.</p>
+              </div>
+            </div>
+            
+            <!-- Cliente 7 -->
+            <div class="golden-client-card">
+              <div class="golden-client-logo-wrapper">
+                <img src="https://placehold.co/250x100/ffffff/0f153d?text=Telefonica" alt="Telefónica">
+              </div>
+              <div class="golden-client-info">
+                <h4>Telefónica</h4>
+                <p>Eventos híbridos y streaming profesional para convenciones empresariales y capacitación masiva.</p>
+              </div>
+            </div>
+            
+            <!-- Cliente 8 -->
+            <div class="golden-client-card">
+              <div class="golden-client-logo-wrapper">
+                <img src="https://placehold.co/250x100/ffffff/0f153d?text=Grupo+Aval" alt="Grupo Aval">
+              </div>
+              <div class="golden-client-info">
+                <h4>Grupo Aval</h4>
+                <p>Asambleas generales de accionistas con sistemas de votación electrónica y gestión de quórum.</p>
+              </div>
+            </div>
+            
+            <!-- Cliente 9 -->
+            <div class="golden-client-card">
+              <div class="golden-client-logo-wrapper">
+                <img src="https://placehold.co/250x100/ffffff/0f153d?text=Claro" alt="Claro">
+              </div>
+              <div class="golden-client-info">
+                <h4>Claro</h4>
+                <p>Contact center 24/7 y campañas de marketing relacional para eventos masivos y lanzamientos.</p>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="golden-carousel-controls">
+          <button class="golden-carousel-btn" id="clientsPrev">←</button>
+          <button class="golden-carousel-btn" id="clientsNext">→</button>
+        </div>
+        
+        <div class="golden-carousel-dots" id="clientsDots"></div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Nosotros -->
+  <section id="nosotros" class="golden-section" style="background: linear-gradient(180deg, rgba(10, 14, 46, 0.02) 0%, rgba(10, 14, 46, 0.05) 100%);">
+    <div class="golden-container">
+      <div class="golden-section-title">
+        <span>GOLDEN EVENTOS Y LOGÍSTICA S.A.S.</span>
+        <h2>Potenciamos Eventos con <span class="gradient-text">Tecnología y Creatividad</span></h2>
+      </div>
+      
+      <!-- Layout alternado con contenido y visual -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; margin-bottom: 4rem;">
+        <div>
+          <h3 style="font-family: var(--font-heading-primary); font-size: 2rem; color: var(--golden-dark); margin-bottom: 1.5rem;">Transformamos Ideas en Experiencias Memorables</h3>
+          <p style="color: var(--golden-text-light); line-height: 1.8; margin-bottom: 1.5rem;">
+            Somos especialistas en <strong>eventos corporativos, académicos y comerciales</strong> de cualquier escala. Desde congresos internacionales hasta asambleas de accionistas, ferias comerciales y convenciones empresariales.
+          </p>
+          <p style="color: var(--golden-text-light); line-height: 1.8; margin-bottom: 1.5rem;">
+            Nuestra metodología integral nos permite acompañarte en <strong>3 etapas clave</strong>: planeación estratégica pre-evento, operación en tiempo real durante el evento, y análisis detallado post-evento.
+          </p>
+          <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+            <div style="flex: 1; padding: 1.5rem; background: white; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); border-left: 3px solid var(--golden-primary);">
+              <div style="font-size: 2.5rem; font-weight: 700; color: var(--golden-primary); font-family: var(--font-heading-primary);">25+</div>
+              <div style="color: var(--golden-text-light); margin-top: 0.5rem; font-weight: 500;">Años de Experiencia</div>
+            </div>
+            <div style="flex: 1; padding: 1.5rem; background: white; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); border-left: 3px solid var(--golden-primary);">
+              <div style="font-size: 2.5rem; font-weight: 700; color: var(--golden-primary); font-family: var(--font-heading-primary);">100%</div>
+              <div style="color: var(--golden-text-light); margin-top: 0.5rem; font-weight: 500;">Tecnología Propia</div>
+            </div>
+          </div>
+        </div>
+        <div style="position: relative;">
+          <div style="width: 100%; height: 400px; background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(10, 14, 46, 0.1)); border-radius: 20px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;">
+            <div style="position: absolute; top: 20px; right: 20px; background: var(--golden-primary); color: white; padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 600;">
+              Eventos Presenciales, Híbridos y Virtuales
+            </div>
+            <svg width="200" height="200" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity: 0.3;">
+              <path d="M3 9L12 2L21 9V20C21 20.5304 20.7893 21.0391 20.4142 21.4142C20.0391 21.7893 19.5304 22 19 22H5C4.46957 22 3.96086 21.7893 3.58579 21.4142C3.21071 21.0391 3 20.5304 3 20V9Z" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M9 22V12H15V22" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Características diferenciadoras en formato horizontal -->
+      <div style="background: white; border-radius: 20px; padding: 3rem; box-shadow: 0 4px 20px rgba(0,0,0,0.08); margin-bottom: 4rem;">
+        <h3 style="font-family: var(--font-heading-primary); font-size: 1.8rem; color: var(--golden-dark); text-align: center; margin-bottom: 3rem;">¿Qué nos Hace Diferentes?</h3>
+        
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem;">
+          <div style="text-align: center;">
+            <div style="width: 80px; height: 80px; margin: 0 auto 1.5rem; background: linear-gradient(135deg, var(--golden-primary), #c9a557); border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 4H9L12 1L15 4H20C20.5304 4 21.0391 4.21071 21.4142 4.58579C21.7893 4.96086 22 5.46957 22 6V20C22 20.5304 21.7893 21.0391 21.4142 21.4142C21.0391 21.7893 20.5304 22 20 22H4C3.46957 22 2.96086 21.7893 2.58579 21.4142C2.21071 21.0391 2 20.5304 2 20V6C2 5.46957 2.21071 4.96086 2.58579 4.58579C2.96086 4.21071 3.46957 4 4 4Z" stroke="white" stroke-width="2"/>
+                <circle cx="12" cy="13" r="3" stroke="white" stroke-width="2"/>
+              </svg>
+            </div>
+            <h4 style="font-family: var(--font-heading-secondary); font-size: 1.2rem; color: var(--golden-dark); margin-bottom: 1rem;">Plataformas Tecnológicas</h4>
+            <p style="color: var(--golden-text-light); line-height: 1.6; font-size: 0.95rem;">Sistemas QR, RFID, votación electrónica y control de acceso <strong>desarrollados internamente</strong> sin dependencia de terceros</p>
+          </div>
+          
+          <div style="text-align: center;">
+            <div style="width: 80px; height: 80px; margin: 0 auto 1.5rem; background: linear-gradient(135deg, var(--golden-primary), #c9a557); border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="8" r="3" stroke="white" stroke-width="2"/>
+                <path d="M12 14C8.13401 14 5 16.134 5 18.8V20H19V18.8C19 16.134 15.866 14 12 14Z" stroke="white" stroke-width="2"/>
+                <path d="M17 8C17 8 18.5 8.5 19 10" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                <path d="M20 14C20 14 21 15 21 17" stroke="white" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h4 style="font-family: var(--font-heading-secondary); font-size: 1.2rem; color: var(--golden-dark); margin-bottom: 1rem;">Enfoque 360 Integral</h4>
+            <p style="color: var(--golden-text-light); line-height: 1.6; font-size: 0.95rem;">Contact center 24/7, marketing digital, producción audiovisual, streaming, catering y <strong>gestión completa de presupuesto</strong></p>
+          </div>
+          
+          <div style="text-align: center;">
+            <div style="width: 80px; height: 80px; margin: 0 auto 1.5rem; background: linear-gradient(135deg, var(--golden-primary), #c9a557); border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <polyline points="9 11 12 14 22 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M21 12V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H16" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h4 style="font-family: var(--font-heading-secondary); font-size: 1.2rem; color: var(--golden-dark); margin-bottom: 1rem;">Metodología Comprobada</h4>
+            <p style="color: var(--golden-text-light); line-height: 1.6; font-size: 0.95rem;"><strong>Pre-evento, Evento y Post-evento:</strong> planeación estratégica, operación en tiempo real y reportes detallados con seguimiento</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- CTA Principal -->
+  <section id="contacto" class="golden-cta-section">
+    <div class="golden-cta-content">
+      <h2>¿Listo para tu Próximo <span class="gradient-text">Gran Evento</span>?</h2>
+      <p>Contáctanos hoy y descubre cómo podemos transformar tu evento en una experiencia excepcional con nuestra experiencia de 25 años</p>
+      <a href="mailto:lyz.velandia@goldenlogisticas.com" class="golden-btn golden-btn-primary">Solicitar Información →</a>
+    </div>
+  </section>
+  
+  <!-- Nosotros - Continuación -->
+  <section class="golden-section" style="background: linear-gradient(180deg, rgba(10, 14, 46, 0.02) 0%, rgba(10, 14, 46, 0.05) 100%); padding-top: 0;">
+    <div class="golden-container">
+      <!-- Tipos de eventos atendidos -->
+      <div style="background: linear-gradient(135deg, var(--golden-dark), rgba(10, 14, 46, 0.95)); border-radius: 20px; padding: 3rem; color: white;">
+        <h3 style="font-family: var(--font-heading-primary); font-size: 1.8rem; text-align: center; margin-bottom: 2.5rem;">Eventos que Potenciamos</h3>
+        <div style="display: flex; justify-content: space-around; flex-wrap: wrap; gap: 2rem;">
+          <div style="text-align: center; flex: 1; min-width: 150px;">
+            <div style="font-size: 1.1rem; font-weight: 600; color: var(--golden-primary); margin-bottom: 0.5rem;">Congresos</div>
+            <div style="font-size: 0.9rem; opacity: 0.9;">Internacionales y Nacionales</div>
+          </div>
+          <div style="text-align: center; flex: 1; min-width: 150px;">
+            <div style="font-size: 1.1rem; font-weight: 600; color: var(--golden-primary); margin-bottom: 0.5rem;">Asambleas</div>
+            <div style="font-size: 0.9rem; opacity: 0.9;">Accionistas y Juntas Directivas</div>
+          </div>
+          <div style="text-align: center; flex: 1; min-width: 150px;">
+            <div style="font-size: 1.1rem; font-weight: 600; color: var(--golden-primary); margin-bottom: 0.5rem;">Eventos Corporativos</div>
+            <div style="font-size: 0.9rem; opacity: 0.9;">Lanzamientos y Convenciones</div>
+          </div>
+          <div style="text-align: center; flex: 1; min-width: 150px;">
+            <div style="font-size: 1.1rem; font-weight: 600; color: var(--golden-primary); margin-bottom: 0.5rem;">Ferias Comerciales</div>
+            <div style="font-size: 0.9rem; opacity: 0.9;">B2B y B2C</div>
+          </div>
+          <div style="text-align: center; flex: 1; min-width: 150px;">
+            <div style="font-size: 1.1rem; font-weight: 600; color: var(--golden-primary); margin-bottom: 0.5rem;">Eventos Académicos</div>
+            <div style="font-size: 0.9rem; opacity: 0.9;">Seminarios y Foros</div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Frase corporativa -->
+      <div style="text-align: center; margin-top: 4rem; padding: 3rem; background: linear-gradient(135deg, rgba(212, 175, 55, 0.08), rgba(212, 175, 55, 0.02)); border-radius: 20px; border-left: 4px solid var(--golden-primary);">
+        <p style="font-family: var(--font-heading-primary); font-size: 1.8rem; color: var(--golden-dark); font-weight: 600; line-height: 1.5; margin: 0;">
+          "Generamos sonrisas al realzar la imagen de nuestros clientes"
+        </p>
+      </div>
+    </div>
+  </section>
+  
+  <!-- CTA Final -->
+  <section id="contacto" class="golden-cta-section" style="background: linear-gradient(135deg, #0a0e2e 0%, #151945 100%); padding: 6rem 0; margin-top: 0;">
+    <div class="golden-cta-content">
+      <h2 style="font-family: 'Playfair Display', Georgia, serif; font-size: 3rem; color: #ffffff; margin-bottom: 1.5rem; font-weight: 800;">
+        ¿Listo para tu Próximo <span class="gradient-text" style="background: linear-gradient(135deg, #D4AF37 0%, #F4D03F 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; display: inline-block;">Gran Evento</span>?
+      </h2>
+      <p style="font-size: 1.25rem; color: rgba(255,255,255,0.9); margin-bottom: 2.5rem; line-height: 1.7;">
+        Contáctanos hoy y descubre cómo podemos transformar tu evento en una experiencia excepcional con nuestra experiencia de 25 años
+      </p>
+      <a href="mailto:lyz.velandia@goldenlogisticas.com" class="golden-btn golden-btn-primary" style="background: #D4AF37; color: #0a0e2e; padding: 1.1rem 2.8rem; border-radius: 50px; text-decoration: none; font-weight: 700; font-size: 1.05rem; display: inline-block; box-shadow: 0 4px 12px rgba(212, 175, 55, 0.25);">Solicitar Información →</a>
+    </div>
+  </section>
+  
+</main>
+
+<!-- Script para inicializar carruseles -->
+<script>
+(function() {
+  function initializeCarousels() {
+    // CARRUSEL DE SERVICIOS
+    const servicesTrack = document.getElementById('servicesTrack');
+    const servicesPrev = document.getElementById('servicesPrev');
+    const servicesNext = document.getElementById('servicesNext');
+    const servicesDots = document.getElementById('servicesDots');
+    
+    if (!servicesTrack || !servicesPrev || !servicesNext || !servicesDots) {
+      console.error('Elementos del carrusel de servicios no encontrados');
+      return;
+    }
+    
+    let servicesIndex = 0;
+    const servicesCards = document.querySelectorAll('#servicesTrack .golden-service-card');
+    const servicesTotal = servicesCards.length;
+    
+    function getServicesPerView() {
+      if (window.innerWidth <= 768) return 1;
+      if (window.innerWidth <= 1024) return 2;
+      return 3;
+    }
+    
+    let servicesPerView = getServicesPerView();
+    let servicesPages = Math.ceil(servicesTotal / servicesPerView);
+    
+    // Crear dots para servicios
+    function createServicesDots() {
+      servicesDots.innerHTML = '';
+      servicesPages = Math.ceil(servicesTotal / servicesPerView);
+      for (let i = 0; i < servicesPages; i++) {
+        const dot = document.createElement('div');
+        dot.classList.add('golden-carousel-dot');
+        if (i === servicesIndex) dot.classList.add('active');
+        dot.addEventListener('click', () => goToServicesSlide(i));
+        servicesDots.appendChild(dot);
+      }
+    }
+    
+    createServicesDots();
+    
+    function updateServicesCarousel() {
+      servicesPerView = getServicesPerView();
+      const cardWidth = 100 / servicesPerView;
+      const offset = -servicesIndex * servicesPerView * cardWidth;
+      servicesTrack.style.transform = `translateX(${offset}%)`;
+      
+      document.querySelectorAll('#servicesDots .golden-carousel-dot').forEach((dot, i) => {
+        dot.classList.toggle('active', i === servicesIndex);
+      });
+    }
+    
+    function goToServicesSlide(index) {
+      servicesPages = Math.ceil(servicesTotal / getServicesPerView());
+      servicesIndex = Math.max(0, Math.min(index, servicesPages - 1));
+      updateServicesCarousel();
+    }
+    
+    servicesPrev.addEventListener('click', () => {
+      if (servicesIndex > 0) {
+        goToServicesSlide(servicesIndex - 1);
+      }
+    });
+    
+    servicesNext.addEventListener('click', () => {
+      servicesPages = Math.ceil(servicesTotal / getServicesPerView());
+      if (servicesIndex < servicesPages - 1) {
+        goToServicesSlide(servicesIndex + 1);
+      }
+    });
+    
+    // Actualizar en resize
+    window.addEventListener('resize', () => {
+      const newPerView = getServicesPerView();
+      if (newPerView !== servicesPerView) {
+        servicesPerView = newPerView;
+        servicesIndex = 0;
+        createServicesDots();
+        updateServicesCarousel();
+      }
+    });
+    
+    // CARRUSEL DE CLIENTES
+    const clientsTrack = document.getElementById('clientsTrack');
+    const clientsPrev = document.getElementById('clientsPrev');
+    const clientsNext = document.getElementById('clientsNext');
+    const clientsDots = document.getElementById('clientsDots');
+    
+    if (!clientsTrack || !clientsPrev || !clientsNext || !clientsDots) {
+      return;
+    }
+    
+    let clientsIndex = 0;
+    const clientsCards = document.querySelectorAll('#clientsTrack .golden-client-card');
+    const clientsTotal = clientsCards.length;
+    
+    function getClientsPerView() {
+      if (window.innerWidth <= 768) return 1;
+      if (window.innerWidth <= 1024) return 2;
+      return 3;
+    }
+    
+    let clientsPerView = getClientsPerView();
+    let clientsPages = Math.ceil(clientsTotal / clientsPerView);
+    
+    // Crear dots para clientes
+    function createClientsDots() {
+      clientsDots.innerHTML = '';
+      clientsPages = Math.ceil(clientsTotal / clientsPerView);
+      for (let i = 0; i < clientsPages; i++) {
+        const dot = document.createElement('div');
+        dot.classList.add('golden-carousel-dot');
+        if (i === clientsIndex) dot.classList.add('active');
+        dot.addEventListener('click', () => goToClientsSlide(i));
+        clientsDots.appendChild(dot);
+      }
+    }
+    
+    createClientsDots();
+    
+    function updateClientsCarousel() {
+      clientsPerView = getClientsPerView();
+      const cardWidth = 100 / clientsPerView;
+      const offset = -clientsIndex * clientsPerView * cardWidth;
+      clientsTrack.style.transform = `translateX(${offset}%)`;
+      
+      document.querySelectorAll('#clientsDots .golden-carousel-dot').forEach((dot, i) => {
+        dot.classList.toggle('active', i === clientsIndex);
+      });
+    }
+    
+    function goToClientsSlide(index) {
+      clientsPages = Math.ceil(clientsTotal / getClientsPerView());
+      clientsIndex = Math.max(0, Math.min(index, clientsPages - 1));
+      updateClientsCarousel();
+    }
+    
+    clientsPrev.addEventListener('click', () => {
+      if (clientsIndex > 0) {
+        goToClientsSlide(clientsIndex - 1);
+      }
+    });
+    
+    clientsNext.addEventListener('click', () => {
+      clientsPages = Math.ceil(clientsTotal / getClientsPerView());
+      if (clientsIndex < clientsPages - 1) {
+        goToClientsSlide(clientsIndex + 1);
+      }
+    });
+    
+    // Actualizar en resize
+    window.addEventListener('resize', () => {
+      const newPerView = getClientsPerView();
+      if (newPerView !== clientsPerView) {
+        clientsPerView = newPerView;
+        clientsIndex = 0;
+        createClientsDots();
+        updateClientsCarousel();
+      }
+    });
+  }
+  
+  // Ejecutar cuando el DOM esté listo
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initializeCarousels);
+  } else {
+    initializeCarousels();
+  }
+})();
+</script>

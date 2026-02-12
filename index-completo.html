@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Golden Logísticas - 25 años de experiencia en eventos corporativos, acreditaciones y soluciones tecnológicas. Líderes en logística de eventos empresariales.">
+  <title>Golden Logísticas | 25 Años de Excelencia en Eventos Corporativos</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  
+  <!-- Google Fonts - Sistema de Tipografías Profesional -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800;900&family=Montserrat:wght@400;500;600;700;800&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  
+  <!-- HEADER -->
+  <div id="header-container"></div>
+  
+  <!-- BODY -->
+  <div id="body-container"></div>
+  
+  <!-- FOOTER -->
+  <div id="footer-container"></div>
+
+  <!-- Script para cargar componentes -->
+  <script>
+    async function loadComponent(url, containerId) {
+      try {
+        const response = await fetch(url);
+        const html = await response.text();
+        document.getElementById(containerId).innerHTML = html;
+      } catch (error) {
+        console.error('Error cargando componente:', url, error);
+      }
+    }
+
+    // Cargar todos los componentes
+    window.addEventListener('DOMContentLoaded', async () => {
+      await loadComponent('header-v2.html', 'header-container');
+      await loadComponent('body-v2.html', 'body-container');
+      await loadComponent('footer-v2.html', 'footer-container');
+      
+      // Inicializar carruseles después de cargar el contenido
+      initializeCarousels();
+    });
+
+    function initializeCarousels() {
+      // CARRUSEL DE SERVICIOS
+      const servicesTrack = document.getElementById('servicesTrack');
+      const servicesPrev = document.getElementById('servicesPrev');
+      const servicesNext = document.getElementById('servicesNext');
+      const servicesDots = document.getElementById('servicesDots');
+      
+      if (!servicesTrack || !servicesPrev || !servicesNext || !servicesDots) {
+        console.error('Elementos del carrusel de servicios no encontrados');
+        return;
+      }
+      
+      let servicesIndex = 0;
+      const servicesCards = document.querySelectorAll('#servicesTrack .golden-service-card');
+      const servicesTotal = servicesCards.length;
+      
+      console.log('Total de servicios:', servicesTotal);
+      
+      function getServicesPerView() {
+        if (window.innerWidth <= 768) return 1;
+        if (window.innerWidth <= 1024) return 2;
+        return 3;
+      }
+      
+      let servicesPerView = getServicesPerView();
+      let servicesPages = Math.ceil(servicesTotal / servicesPerView);
+      
+      console.log('Páginas de servicios:', servicesPages);
+      
+      // Crear dots para servicios
+      function createServicesDots() {
+        servicesDots.innerHTML = '';
+        servicesPages = Math.ceil(servicesTotal / servicesPerView);
+        for (let i = 0; i < servicesPages; i++) {
+          const dot = document.createElement('div');
+          dot.classList.add('golden-carousel-dot');
+          if (i === servicesIndex) dot.classList.add('active');
+          dot.addEventListener('click', () => goToServicesSlide(i));
+          servicesDots.appendChild(dot);
+        }
+      }
+      
+      createServicesDots();
+      
+      function updateServicesCarousel() {
+        servicesPerView = getServicesPerView();
+        const cardWidth = 100 / servicesPerView;
+        const offset = -servicesIndex * servicesPerView * cardWidth;
+        console.log('Moviendo a índice', servicesIndex, 'offset:', offset + '%');
+        servicesTrack.style.transform = `translateX(${offset}%)`;
+        
+        document.querySelectorAll('#servicesDots .golden-carousel-dot').forEach((dot, i) => {
+          dot.classList.toggle('active', i === servicesIndex);
+        });
+      }
+      
+      function goToServicesSlide(index) {
+        servicesPages = Math.ceil(servicesTotal / getServicesPerView());
+        servicesIndex = Math.max(0, Math.min(index, servicesPages - 1));
+        console.log('Ir a slide:', servicesIndex);
+        updateServicesCarousel();
+      }
+      
+      servicesPrev.addEventListener('click', () => {
+        console.log('Click en prev, índice actual:', servicesIndex);
+        if (servicesIndex > 0) {
+          goToServicesSlide(servicesIndex - 1);
+        }
+      });
+      
+      servicesNext.addEventListener('click', () => {
+        servicesPages = Math.ceil(servicesTotal / getServicesPerView());
+        console.log('Click en next, índice actual:', servicesIndex, 'páginas:', servicesPages);
+        if (servicesIndex < servicesPages - 1) {
+          goToServicesSlide(servicesIndex + 1);
+        }
+      });
+      
+      // Actualizar en resize
+      window.addEventListener('resize', () => {
+        const newPerView = getServicesPerView();
+        if (newPerView !== servicesPerView) {
+          servicesPerView = newPerView;
+          servicesIndex = 0;
+          createServicesDots();
+          updateServicesCarousel();
+        }
+      });
+      
+      // CARRUSEL DE CLIENTES
+      const clientsTrack = document.getElementById('clientsTrack');
+      const clientsPrev = document.getElementById('clientsPrev');
+      const clientsNext = document.getElementById('clientsNext');
+      const clientsDots = document.getElementById('clientsDots');
+      
+      if (!clientsTrack || !clientsPrev || !clientsNext || !clientsDots) {
+        console.log('Carrusel de clientes no encontrado (puede ser normal si no existe)');
+        return;
+      }
+      
+      let clientsIndex = 0;
+      const clientsCards = document.querySelectorAll('#clientsTrack .golden-client-card');
+      const clientsTotal = clientsCards.length;
+      
+      function getClientsPerView() {
+        if (window.innerWidth <= 768) return 1;
+        if (window.innerWidth <= 1024) return 2;
+        return 3;
+      }
+      
+      let clientsPerView = getClientsPerView();
+      let clientsPages = Math.ceil(clientsTotal / clientsPerView);
+      
+      // Crear dots para clientes
+      function createClientsDots() {
+        clientsDots.innerHTML = '';
+        clientsPages = Math.ceil(clientsTotal / clientsPerView);
+        for (let i = 0; i < clientsPages; i++) {
+          const dot = document.createElement('div');
+          dot.classList.add('golden-carousel-dot');
+          if (i === clientsIndex) dot.classList.add('active');
+          dot.addEventListener('click', () => goToClientsSlide(i));
+          clientsDots.appendChild(dot);
+        }
+      }
+      
+      createClientsDots();
+      
+      function updateClientsCarousel() {
+        clientsPerView = getClientsPerView();
+        const cardWidth = 100 / clientsPerView;
+        const offset = -clientsIndex * clientsPerView * cardWidth;
+        clientsTrack.style.transform = `translateX(${offset}%)`;
+        
+        document.querySelectorAll('#clientsDots .golden-carousel-dot').forEach((dot, i) => {
+          dot.classList.toggle('active', i === clientsIndex);
+        });
+      }
+      
+      function goToClientsSlide(index) {
+        clientsPages = Math.ceil(clientsTotal / getClientsPerView());
+        clientsIndex = Math.max(0, Math.min(index, clientsPages - 1));
+        updateClientsCarousel();
+      }
+      
+      clientsPrev.addEventListener('click', () => {
+        if (clientsIndex > 0) {
+          goToClientsSlide(clientsIndex - 1);
+        }
+      });
+      
+      clientsNext.addEventListener('click', () => {
+        clientsPages = Math.ceil(clientsTotal / getClientsPerView());
+        if (clientsIndex < clientsPages - 1) {
+          goToClientsSlide(clientsIndex + 1);
+        }
+      });
+      
+      // Actualizar en resize
+      window.addEventListener('resize', () => {
+        const newPerView = getClientsPerView();
+        if (newPerView !== clientsPerView) {
+          clientsPerView = newPerView;
+          clientsIndex = 0;
+          createClientsDots();
+          updateClientsCarousel();
+        }
+      });
+    }
+  </script>
+  
+</body>
+</html>

@@ -1,0 +1,417 @@
+<!-- HEADER GOLDEN LOGÍSTICAS V2.0 - DISEÑO DINÁMICO -->
+<style>
+  /* Importar fuentes Google Fonts - Sistema de Tipografías Profesional */
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800;900&family=Montserrat:wght@400;500;600;700;800&family=Raleway:wght@300;400;500;600;700&display=swap');
+  
+  :root {
+    --golden-primary: #D4AF37;
+    --golden-dark: #0a0e2e;
+    --golden-white: #fff;
+    --golden-gradient: #D4AF37;
+    --golden-dark-gradient: #0a0e2e;
+    
+    /* Fuentes del sistema */
+    --font-heading-primary: 'Playfair Display', Georgia, serif;
+    --font-heading-secondary: 'Montserrat', -apple-system, sans-serif;
+    --font-body: 'Raleway', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: var(--font-body);
+    color: #333;
+    line-height: 1.6;
+  }
+  
+  h1, h2 {
+    font-family: var(--font-heading-primary);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  
+  h3, h4, h5, h6 {
+    font-family: var(--font-heading-secondary);
+    font-weight: 600;
+  }
+  
+  .gradient-text,
+  strong,
+  b {
+    font-family: var(--font-heading-primary);
+    font-weight: 700;
+  }
+  
+  /* Header Principal con efecto glassmorphism */
+  .golden-header {
+    background: rgba(10, 14, 46, 0.98);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.1);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+    transition: all 0.3s ease;
+  }
+  
+  .golden-header.scrolled {
+    background: rgba(10, 14, 46, 0.98);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  }
+  
+  .golden-header-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 80px;
+  }
+  
+  /* Logo mejorado */
+  .golden-logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-decoration: none;
+    transition: transform 0.3s ease;
+  }
+  
+  .golden-logo:hover {
+    transform: translateY(-2px);
+  }
+  
+  .golden-logo-badge {
+    background: var(--golden-primary);
+    width: 55px;
+    height: 55px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.5rem;
+    color: var(--golden-dark);
+    box-shadow: 0 2px 8px rgba(212, 175, 55, 0.25);
+  }
+  
+  .golden-logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+  }
+  
+  .golden-logo-text strong {
+    color: var(--golden-white);
+    font-size: 1.4rem;
+    font-weight: 700;
+    font-family: var(--font-heading-primary);
+    letter-spacing: -0.5px;
+  }
+  
+  .golden-logo-text span {
+    color: var(--golden-primary);
+    font-size: 0.7rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-top: -2px;
+  }
+  
+  /* Navegación mejorada */
+  .golden-nav {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+  }
+  
+  .golden-nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  
+  .golden-nav-link {
+    color: var(--golden-white);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    transition: all 0.3s ease;
+    position: relative;
+    padding: 0.5rem 0;
+    font-family: var(--font-body);
+  }
+  
+  .golden-nav-link::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background: var(--golden-primary);
+    transition: width 0.3s ease;
+  }
+  
+  .golden-nav-link:hover {
+    color: var(--golden-primary);
+  }
+  
+  .golden-nav-link:hover::before {
+    width: 100%;
+  }
+  
+  /* Badge de aniversario */
+  .golden-anniversary-badge {
+    background: var(--golden-primary);
+    color: var(--golden-dark);
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.75rem;
+    font-family: var(--font-heading-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 8px rgba(212, 175, 55, 0.25);
+    animation: none;
+  }
+  
+  /* Pulse animation removed for cleaner design */
+  
+  /* CTA Button mejorado */
+  .golden-cta-btn {
+    background: var(--golden-primary);
+    color: var(--golden-dark);
+    padding: 0.85rem 2rem;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+    font-family: var(--font-heading-secondary);
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    box-shadow: 0 2px 8px rgba(212, 175, 55, 0.25);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .golden-cta-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    transition: left 0.3s ease;
+  }
+  
+  .golden-cta-btn:hover::before {
+    left: 100%;
+  }
+  
+  .golden-cta-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(212, 175, 55, 0.35);
+    background: #C5A028;
+  }
+  
+  /* Mobile Menu Toggle */
+  .golden-menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    z-index: 1001;
+  }
+  
+  .golden-menu-toggle span {
+    width: 30px;
+    height: 3px;
+    background: var(--golden-white);
+    border-radius: 3px;
+    transition: all 0.3s ease;
+  }
+  
+  .golden-menu-toggle.active span:nth-child(1) {
+    transform: rotate(45deg) translate(8px, 8px);
+  }
+  
+  .golden-menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+  }
+  
+  .golden-menu-toggle.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -7px);
+  }
+  
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .golden-nav {
+      position: fixed;
+      top: 80px;
+      left: 0;
+      right: 0;
+      background: rgba(15, 21, 61, 0.98);
+      backdrop-filter: blur(10px);
+      flex-direction: column;
+      gap: 0;
+      padding: 2.5rem 2rem;
+      transform: translateX(-100%);
+      transition: transform 0.3s ease;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+      max-height: calc(100vh - 80px);
+      overflow-y: auto;
+    }
+    
+    .golden-nav.active {
+      transform: translateX(0);
+    }
+    
+    .golden-nav-links {
+      flex-direction: column;
+      gap: 0;
+      width: 100%;
+    }
+    
+    .golden-nav-link {
+      padding: 1.2rem 0;
+      border-bottom: 1px solid rgba(228, 192, 109, 0.1);
+      width: 100%;
+      font-size: 1.1rem;
+    }
+    
+    .golden-anniversary-badge {
+      width: fit-content;
+    }
+    
+    .golden-cta-btn {
+      width: 100%;
+      text-align: center;
+      margin-top: 1.5rem;
+    }
+    
+    .golden-menu-toggle {
+      display: flex;
+    }
+  }
+  
+  @media (max-width: 640px) {
+    .golden-header-container {
+      height: 70px;
+      padding: 0 1.5rem;
+    }
+    
+    .golden-logo-badge {
+      width: 45px;
+      height: 45px;
+      font-size: 1.2rem;
+    }
+    
+    .golden-logo-text strong {
+      font-size: 1.1rem;
+    }
+    
+    .golden-logo-text span {
+      font-size: 0.6rem;
+    }
+  }
+  
+  /* Espaciador para contenido */
+  .golden-content-spacer {
+    height: 80px;
+  }
+</style>
+
+<header class="golden-header" id="goldenHeader">
+  <div class="golden-header-container">
+    <!-- Logo con badge -->
+    <a href="/" class="golden-logo">
+      <div class="golden-logo-badge">G</div>
+      <div class="golden-logo-text">
+        <strong>GOLDEN</strong>
+        <span>25 Años de Excelencia</span>
+      </div>
+    </a>
+    
+    <!-- Navegación Desktop -->
+    <nav class="golden-nav" id="goldenNav">
+      <ul class="golden-nav-links">
+        <li><a href="#inicio" class="golden-nav-link">Inicio</a></li>
+        <li><a href="#eventos" class="golden-nav-link">Eventos</a></li>
+        <li><a href="#servicios" class="golden-nav-link">Servicios</a></li>
+        <li><a href="#clientes" class="golden-nav-link">Clientes</a></li>
+        <li><a href="#nosotros" class="golden-nav-link">Sobre Nosotros</a></li>
+      </ul>
+      <div class="golden-anniversary-badge">🎉 25 Años</div>
+      <a href="#contacto" class="golden-cta-btn">Contáctanos</a>
+    </nav>
+    
+    <!-- Mobile Menu Toggle -->
+    <button class="golden-menu-toggle" id="goldenMenuToggle" aria-label="Menú de navegación">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Espaciador -->
+<div class="golden-content-spacer"></div>
+
+<script>
+  // Mobile Menu Toggle
+  const menuToggle = document.getElementById('goldenMenuToggle');
+  const nav = document.getElementById('goldenNav');
+  const header = document.getElementById('goldenHeader');
+  
+  menuToggle.addEventListener('click', () => {
+    nav.classList.toggle('active');
+    menuToggle.classList.toggle('active');
+  });
+  
+  // Cerrar menú al hacer click en un enlace
+  const navLinks = document.querySelectorAll('.golden-nav-link, .golden-cta-btn');
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      nav.classList.remove('active');
+      menuToggle.classList.remove('active');
+    });
+  });
+  
+  // Header scroll effect
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+      header.classList.add('scrolled');
+    } else {
+      header.classList.remove('scrolled');
+    }
+  });
+  
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+      }
+    });
+  });
+</script>

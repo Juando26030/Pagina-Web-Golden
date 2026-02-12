@@ -1,0 +1,160 @@
+<!-- HEADER GOLDEN LOGÍSTICAS - VERSIÓN FINAL PARA PAGE LAYER -->
+<!-- Copiar y pegar este código completo en la sección HEADER de Page Layer -->
+
+<style>
+  /* Importar fuentes Google Fonts */
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800;900&family=Montserrat:wght@400;500;600;700;800&family=Raleway:wght@300;400;500;600;700&display=swap');
+  
+  :root {
+    --golden-primary: #D4AF37;
+    --golden-dark: #0a0e2e;
+    --golden-white: #fff;
+    --font-heading-primary: 'Playfair Display', Georgia, serif;
+    --font-heading-secondary: 'Montserrat', -apple-system, sans-serif;
+    --font-body: 'Raleway', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: var(--font-body);
+    color: #1a1a1a;
+  }
+  
+  .golden-header {
+    background: linear-gradient(135deg, var(--golden-dark) 0%, rgba(10, 14, 46, 0.98) 100%);
+    padding: 1.5rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  }
+  
+  .golden-header-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .golden-logo {
+    font-family: var(--font-heading-primary);
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--golden-primary);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+  }
+  
+  .golden-logo:hover {
+    transform: scale(1.05);
+  }
+  
+  .golden-logo-icon {
+    font-size: 2rem;
+  }
+  
+  .golden-nav {
+    display: flex;
+    gap: 3rem;
+    align-items: center;
+  }
+  
+  .golden-nav-link {
+    color: rgba(255,255,255,0.9);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1rem;
+    font-family: var(--font-heading-secondary);
+    position: relative;
+    padding: 0.5rem 0;
+    transition: color 0.3s ease;
+  }
+  
+  .golden-nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--golden-primary);
+    transition: width 0.3s ease;
+  }
+  
+  .golden-nav-link:hover {
+    color: var(--golden-primary);
+  }
+  
+  .golden-nav-link:hover::after {
+    width: 100%;
+  }
+  
+  .golden-header-badge {
+    background: rgba(212, 175, 55, 0.15);
+    border: 1px solid var(--golden-primary);
+    padding: 0.5rem 1.2rem;
+    border-radius: 50px;
+    color: var(--golden-primary);
+    font-weight: 600;
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+  
+  .golden-mobile-menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--golden-white);
+    font-size: 1.8rem;
+    cursor: pointer;
+  }
+  
+  @media (max-width: 768px) {
+    .golden-nav {
+      display: none;
+    }
+    
+    .golden-mobile-menu-btn {
+      display: block;
+    }
+    
+    .golden-logo {
+      font-size: 1.4rem;
+    }
+    
+    .golden-logo-icon {
+      font-size: 1.6rem;
+    }
+  }
+</style>
+
+<header class="golden-header">
+  <div class="golden-header-container">
+    <a href="#inicio" class="golden-logo">
+      <span class="golden-logo-icon">✨</span>
+      <span>Golden Logísticas</span>
+    </a>
+    
+    <nav class="golden-nav">
+      <a href="#inicio" class="golden-nav-link">Inicio</a>
+      <a href="#servicios" class="golden-nav-link">Servicios</a>
+      <a href="#galeria" class="golden-nav-link">Galería</a>
+      <a href="#clientes" class="golden-nav-link">Clientes</a>
+      <a href="#nosotros" class="golden-nav-link">Nosotros</a>
+      <span class="golden-header-badge">25 Años</span>
+    </nav>
+    
+    <button class="golden-mobile-menu-btn" aria-label="Menú">☰</button>
+  </div>
+</header>

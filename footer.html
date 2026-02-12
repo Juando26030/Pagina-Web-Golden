@@ -1,0 +1,291 @@
+<!-- FOOTER GOLDEN LOGÍSTICAS -->
+<style>
+  /* Variables (complementa las anteriores) */
+  :root {
+    --golden-primary: #e4c06d;
+    --golden-dark: #2c264b;
+    --golden-white: #fff;
+    --golden-text-light: #666;
+  }
+  
+  /* Footer Principal */
+  .golden-footer {
+    background-color: var(--golden-dark);
+    color: var(--golden-white);
+    padding-top: 4rem;
+  }
+  
+  .golden-footer-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+  
+  .golden-footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  
+  /* Columna de información */
+  .golden-footer-info h3 {
+    color: var(--golden-primary);
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+  }
+  
+  .golden-footer-info p {
+    color: rgba(255,255,255,0.8);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+  
+  /* Redes Sociales */
+  .golden-social-links {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  
+  .golden-social-link {
+    width: 45px;
+    height: 45px;
+    background-color: rgba(228, 192, 109, 0.1);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--golden-primary);
+    text-decoration: none;
+    font-size: 1.3rem;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+  }
+  
+  .golden-social-link:hover {
+    background-color: var(--golden-primary);
+    color: var(--golden-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(228, 192, 109, 0.3);
+  }
+  
+  /* Columnas de enlaces */
+  .golden-footer-column h4 {
+    color: var(--golden-white);
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+  }
+  
+  .golden-footer-links {
+    list-style: none;
+  }
+  
+  .golden-footer-links li {
+    margin-bottom: 0.8rem;
+  }
+  
+  .golden-footer-link {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: inline-block;
+  }
+  
+  .golden-footer-link:hover {
+    color: var(--golden-primary);
+    padding-left: 5px;
+  }
+  
+  /* Información de contacto */
+  .golden-contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+    color: rgba(255,255,255,0.8);
+  }
+  
+  .golden-contact-icon {
+    color: var(--golden-primary);
+    font-size: 1.2rem;
+    margin-top: 2px;
+  }
+  
+  .golden-contact-item a {
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+  
+  .golden-contact-item a:hover {
+    color: var(--golden-primary);
+  }
+  
+  /* Footer Bottom */
+  .golden-footer-bottom {
+    padding: 2rem 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  
+  .golden-footer-copyright {
+    color: rgba(255,255,255,0.6);
+    font-size: 0.9rem;
+  }
+  
+  .golden-footer-legal {
+    display: flex;
+    gap: 2rem;
+  }
+  
+  .golden-footer-legal a {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+  }
+  
+  .golden-footer-legal a:hover {
+    color: var(--golden-primary);
+  }
+  
+  /* Responsive */
+  @media (max-width: 968px) {
+    .golden-footer-content {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  
+  @media (max-width: 640px) {
+    .golden-footer-content {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+    
+    .golden-footer-bottom {
+      flex-direction: column;
+      text-align: center;
+    }
+    
+    .golden-footer-legal {
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+  }
+</style>
+
+<footer class="golden-footer">
+  <div class="golden-footer-container">
+    
+    <!-- Contenido Principal del Footer -->
+    <div class="golden-footer-content">
+      
+      <!-- Información de la Empresa -->
+      <div class="golden-footer-info">
+        <h3>GOLDEN Logísticas</h3>
+        <p>Transformamos eventos en experiencias excepcionales. Soluciones logísticas y tecnológicas profesionales para eventos corporativos y empresariales.</p>
+        <p><strong>Generamos sonrisas al realzar la imagen de nuestros clientes.</strong></p>
+        
+        <!-- Redes Sociales -->
+        <div class="golden-social-links">
+          <a href="https://www.facebook.com/goldeneventosylogistica25/" target="_blank" rel="noopener noreferrer" class="golden-social-link" aria-label="Facebook">
+            📘
+          </a>
+          <a href="https://www.instagram.com/golden_eventosylog/" target="_blank" rel="noopener noreferrer" class="golden-social-link" aria-label="Instagram">
+            📷
+          </a>
+          <a href="https://wa.me/573001234567" target="_blank" rel="noopener noreferrer" class="golden-social-link" aria-label="WhatsApp">
+            💬
+          </a>
+          <a href="mailto:contacto@goldenlogisticas.com" class="golden-social-link" aria-label="Email">
+            ✉️
+          </a>
+        </div>
+      </div>
+      
+      <!-- Enlaces Rápidos -->
+      <div class="golden-footer-column">
+        <h4>Enlaces Rápidos</h4>
+        <ul class="golden-footer-links">
+          <li><a href="#inicio" class="golden-footer-link">Inicio</a></li>
+          <li><a href="#servicios" class="golden-footer-link">Servicios</a></li>
+          <li><a href="#eventos" class="golden-footer-link">Eventos</a></li>
+          <li><a href="#clientes" class="golden-footer-link">Clientes</a></li>
+          <li><a href="#nosotros" class="golden-footer-link">Nosotros</a></li>
+          <li><a href="#portafolio" class="golden-footer-link">Portafolio</a></li>
+        </ul>
+      </div>
+      
+      <!-- Servicios -->
+      <div class="golden-footer-column">
+        <h4>Servicios</h4>
+        <ul class="golden-footer-links">
+          <li><a href="#servicios" class="golden-footer-link">Acreditaciones</a></li>
+          <li><a href="#servicios" class="golden-footer-link">Logística de Eventos</a></li>
+          <li><a href="#servicios" class="golden-footer-link">Tecnología</a></li>
+          <li><a href="#servicios" class="golden-footer-link">Personal Capacitado</a></li>
+          <li><a href="#servicios" class="golden-footer-link">Reportes y Análisis</a></li>
+          <li><a href="#servicios" class="golden-footer-link">Consultoría</a></li>
+        </ul>
+      </div>
+      
+      <!-- Contacto -->
+      <div class="golden-footer-column">
+        <h4>Contacto</h4>
+        <div class="golden-contact-item">
+          <span class="golden-contact-icon">📍</span>
+          <span>Bogotá, Colombia</span>
+        </div>
+        <div class="golden-contact-item">
+          <span class="golden-contact-icon">📞</span>
+          <a href="tel:+573001234567">+57 300 123 4567</a>
+        </div>
+        <div class="golden-contact-item">
+          <span class="golden-contact-icon">✉️</span>
+          <a href="mailto:contacto@goldenlogisticas.com">contacto@goldenlogisticas.com</a>
+        </div>
+        <div class="golden-contact-item">
+          <span class="golden-contact-icon">🕐</span>
+          <span>Lun - Vie: 8:00 - 18:00</span>
+        </div>
+      </div>
+      
+    </div>
+    
+    <!-- Footer Bottom -->
+    <div class="golden-footer-bottom">
+      <div class="golden-footer-copyright">
+        © 2026 Golden Logísticas. Todos los derechos reservados.
+      </div>
+      <div class="golden-footer-legal">
+        <a href="/terminos-condiciones.pdf" target="_blank">Términos y Condiciones</a>
+        <a href="/politica-privacidad.pdf" target="_blank">Política de Privacidad</a>
+        <a href="/portafolio.pdf" target="_blank">Portafolio</a>
+      </div>
+    </div>
+    
+  </div>
+</footer>
+
+<script>
+  // Smooth scroll para enlaces del footer
+  document.querySelectorAll('.golden-footer a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+      }
+    });
+  });
+</script>
